@@ -1,0 +1,75 @@
+Obsonet - Quick Guide
+
+The ObsoNET is the first network card built for MSX. In 2004, hardware designer Danlel Berdugo and
+sottware developer Nestor Soriano (Konamiman) joined forces to connect their MSX to the internet.
+
+The cartridge is based on the Realtek RTL8019AS chip and uses flash memory to store a BIOS that
+allows the use of network commands from the MSXOOS operating system. An EPROM stores basic
+configuration data for the RTL8019AS chip, and an RJ-45 connector 1s used to connect a network cable
+to your MSX.
+
+Requirements
+
+The following items provide a list of requirements for using Obsonet on your MSX:
+
+1. An MSX computer with at least 128K RAM MAPPER
+2. MSX-D0S 1, 2, or Nextor
+3. The approprlate variant of INL.COM, the lnterNestor Llte installation and control program
+4. If you are running MSX-00S 1: MSR.COM (to install mapper support routines and a UNAPI
+   RAM helper). If you are running MSX DOS 2 or Nextor: RAMHELPR.COM (installs a UNAPI RAM
+   helper)
+
+The files required to load the TCP/IP stack and the UNAPI ram helper can be obtained from
+http://tinyurl.com/e9f845bb
+
+Installing and activating the TCP /IP stack
+
+To use your Obsonet with TCP/IP you need to run a set of scripted commands. These commands can
+be run from a floppy disk, SDMapper, Carnivore2, MSXUSB, or any other device that allows you to
+execute commands in an MSX-DOS session.
+
+l. Install the RAM UNAPI helper or the mapper + RAM UNAPI help pack support routines, wlth
+   "RAMHELPR I" or "MSR I", If you are using MSX DOS 1.
+2. Install lnterNestor Lite with "1NL2 I". Note that there are two versions ln the package.
+   INL.COM and INL2.COM, INL2.COM has a flx to enable better compatlbllity with more DHCP
+   servers.
+
+Tip: You can combine the above steps and simply run "RAMHELPR I INL 2 I", or "MSR I \NL 2 I".
+
+Configuring IP addresses
+
+If there is a DHCP server on your network(which is the most common case when using the operators'
+internet access router), you don't need to configure anything, as lnternestor (lNL) will get all TCP/lP
+settings automatically.
+If you want to configure manually, you must run the following commands:
+
+inl2 ip d 0
+inl2 ip I <endereco IP>
+inl2 Ip m <subnet>
+inl2 Ip g <default gateway endereco IP>
+inl2 ip p <primary endereco IP do servidor DNS>
+inl2 ip <secondary DNS server ip endereco IP>
+
+the first command, inl ip d 0, dlsables the lnterNestor DHCP cllent, to allow manual conflguratlon
+even on a network with the presence of a DHP server.
+
+Alternatively, to run these commands sequentfally, you can create a BAT or text flle containing them
+(minus the inl at the beginning of each line) called INL.CFG in the same directory as INL2.COM. In thls
+way, lnterNestor will read the file and apply the settings from the moment of installatton.
+
+Watch the vldeo available at https://www.youtube.com/watch?v=Ph_3VFheo2I to follow these initial
+steps and learn a little more about the Obsonet card.
+
+More lnformation about the card and usage:
+
+- InterNestor Lite - Archrtecture and Limitations -
+https://github.com/Konamiman/MSX/blob/master/SRC/INL/DOCS/architecture.md#internestor-lite--archltecture-and-limitatlons
+
+- lnterNestor Lite - Configuration
+https://github.com/Konamiman/MSX/blob/master/SRC/INL/DOCS/configuration.md
+
+- InterNestor Lite - Riferencia dos Comandos
+https://github.com/Konamiman/MSX/blob/master/SRC/INL/DOCS/control-program.md
+
+- MSXHUB - Install software directly from Internet uslng an UNAPI compatlble network card-
+https://msxhub.com/
